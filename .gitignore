@@ -1,0 +1,88 @@
+# -----------------------------------------------------------------------------
+# Terraform: estado, planes binarios y copias locales
+# -----------------------------------------------------------------------------
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+terraform.tfstate.d/
+
+*.tfplan
+*.tfplan.*
+tfplan
+tfplan.*
+plan.out
+plan.binary
+
+crash.log
+crash.*.log
+
+# -----------------------------------------------------------------------------
+# Directorios de trabajo y configuración local del CLI
+# -----------------------------------------------------------------------------
+.terraform/
+**/.terraform/
+.terraform.d/
+.terraformrc
+terraform.rc
+
+# -----------------------------------------------------------------------------
+# Archivos de override: son experimentos locales por definición
+# -----------------------------------------------------------------------------
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# -----------------------------------------------------------------------------
+# Valores sensibles o estrictamente locales
+#
+# Los tfvars por ambiente SÍ se versionan. Solo se excluyen las variantes
+# automáticas, locales o explícitamente marcadas como secretas.
+# -----------------------------------------------------------------------------
+*.auto.tfvars
+*.auto.tfvars.json
+*.local.tfvars
+*.local.tfvars.json
+*.secret.tfvars
+*.secret.tfvars.json
+secrets.tfvars
+secrets.tfvars.json
+local.tfvars
+local.tfvars.json
+
+# Se permiten plantillas sin valores reales y los tfvars de cada ambiente.
+!*.example
+!*.tfvars.example
+!environments/*/terraform.tfvars
+!environments/*/*.tfvars.example
+
+# Credenciales, claves privadas y variables de entorno locales.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+credentials.json
+
+# -----------------------------------------------------------------------------
+# Artefactos locales de validación y análisis
+# -----------------------------------------------------------------------------
+.terraform-test/
+**/.terraform-test/
+.checkov/
+.trivy/
+coverage/
+*.sarif
+
+# -----------------------------------------------------------------------------
+# Sistema operativo y editores
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
